@@ -1,6 +1,6 @@
 ---
 name: ssych-trading-ui
-description: Build trading, crypto and fintech screens in React with the ssych shadcn registry (@ssych). Use when asked for a trading terminal or exchange screen, order book, depth chart, candlestick or price chart, order or swap ticket, trade tape, positions or holdings table, portfolio, wallet or crypto dashboard, market heatmap or screener, stock research page, KPI or stat row, or an AI ops console. Maps the request to real @ssych parts, installs them with the shadcn CLI, composes them in a dense dark layout and checks the build. Charts are hand drawn SVG with no chart library.
+description: Build trading and fintech screens in React with the ssych shadcn registry (@ssych). Use when asked for a stock brokerage terminal, FX or futures desk, order book, depth chart, candlestick or price chart, order ticket, trade tape, positions or holdings table, portfolio or broker app dashboard, market heatmap or screener, stock research page, banking or payments screen, KPI or stat row, or an AI ops console. Maps the request to real @ssych parts, installs them with the shadcn CLI, composes them in a dense dark layout and checks the build. Charts are hand drawn SVG with no chart library.
 license: MIT
 metadata:
   author: savvasicevs
@@ -10,7 +10,7 @@ metadata:
 
 # ssych trading UI
 
-ssych is a shadcn registry of dark, dense React components for trading, crypto, fintech and AI dashboards. Each part installs as source into `components/ui`, written in TypeScript and Tailwind, with SVG charts and no chart runtime. Use it to assemble a screen from parts, and write only the layout and the data mapping yourself.
+ssych is a shadcn registry of dark, dense React components for trading, fintech and AI dashboards. Each part installs as source into `components/ui`, written in TypeScript and Tailwind, with SVG charts and no chart runtime. Use it to assemble a screen from parts, and write only the layout and the data mapping yourself.
 
 ## 1. Pick the parts
 
@@ -25,8 +25,8 @@ ssych is a shadcn registry of dark, dense React components for trading, crypto, 
    It prints `free`, `paid` or `missing` per slug and the install line for the free ones. Never install or mention a slug it reports missing. Never guess a slug: the candlestick part is `candlestick`, not `candlestick-chart`.
 
 Free vs paid, stated plainly to the user:
-- **Free (MIT):** every single component, 116 parts as of Nov 2026. They install with no account.
-- **Paid:** the full dashboard screens and some landing pages (`terminal-cex`, `portfolio-book`, `wallet-home`, `discover-screener`, `market-watchlist` and the others marked paid in the catalog). Their public registry entry is a locked placeholder. To install one, the user signs in at `https://ssych.com/library/<slug>`, buys it, and copies the signed install command shown there (`npx shadcn@latest add "https://ssych.com/api/bundle/<slug>?token=..."`, valid about an hour). Run it only if the user gives it to you.
+- **Free (MIT):** every single component in the catalog, 110 parts as of Nov 2026. They install with no account.
+- **Paid:** the full dashboard screens and some landing pages (`terminal-cex`, `portfolio-book`, `discover-screener`, `market-watchlist` and the others marked paid in the catalog). Their public registry entry is a locked placeholder. To install one, the user signs in at `https://ssych.com/library/<slug>`, buys it, and copies the signed install command shown there (`npx shadcn@latest add "https://ssych.com/api/bundle/<slug>?token=..."`, valid about an hour). Run it only if the user gives it to you.
 - If the user did not ask for a paid screen, build the screen from free parts. When a paid screen would match the request closely, mention it once with its link and keep going with free parts.
 
 ## 2. Install

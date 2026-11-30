@@ -10,6 +10,48 @@
 
 const BASE = "https://ui.ssych.com/r";
 
+// Parts this skill does not list. They still install, but --all and --md leave them out.
+const UNLISTED = new Set([
+  "swap-ticket",
+  "cross-chain-swap",
+  "crypto-fiat",
+  "top-coins",
+  "wallet-drawer",
+  "wallet-home",
+  "account-dropdown",
+  "stablecoin-landing",
+]);
+
+// Catalog lines written for stock, FX and banking screens. They replace the registry description in --md.
+const DESCRIBE = {
+  "assets-balance-card": "A portfolio balance card with rolling odometer digits and an intraday chart you can drag taller, for brokerage and banking apps.",
+  "balance-chart": "An account balance chart for brokerage and banking apps: an area line coloured by trend, with high and low marks and timeframes from 1H to All.",
+  candlestick: "A candlestick chart with a volume histogram, a magnet crosshair and a live OHLC legend, for stock, FX and futures trading terminals.",
+  "depth-chart": "A market depth chart for stock and FX exchanges showing bid and ask liquidity around the mid price, with a readout of size on each side.",
+  "donut-chart": "A portfolio donut chart that shows allocation as a ring with the total in the centre, the ring and its legend highlighting together.",
+  "dotted-area-chart": "A price area chart on a dotted field. Scrub it to light the stretch you have passed and read the price and move at any point.",
+  "flow-bars": "A net flow bar chart for daily ETF, fund or account inflows and outflows, where dragging across days sums the run.",
+  "series-spotlight": "A multi line chart of twelve assets with one highlighted at a time, for comparing stocks or currencies without losing the one you track.",
+  "simple-chart": "A compact price card with one line and one number that follows your pointer, for broker apps, exchanges and market widgets.",
+  "total-balance": "A total balance chart for brokerage and bank accounts with windows from 24h to All, reading balance, change and drawdown at any point.",
+  "volume-profile": "A volume profile chart of traded volume by price with the point of control and value area, for stock, FX and futures traders.",
+  amount: "Currency and share amount formatters that keep symbols, decimals, abbreviations and signed colours consistent across a fintech screen.",
+  "balance-header": "An account balance header with the total, the 24h move and a privacy toggle that masks every figure, for brokerage, banking and fintech apps.",
+  "order-book": "An exchange order book with bids, asks and depth bars, reading the cumulative size and value up to any price level, for stock, FX and futures front ends.",
+  "tape-flow": "An order flow chart of the last 48 trades as bars sized by volume and coloured by side, for stock, FX and futures trading terminals.",
+  "ticker-tape": "A scrolling ticker tape of stocks and currency pairs, green up and red down, paused on hover, for headers and trading dashboards.",
+  "trade-journal-table": "A trade journal table for stock, FX and futures traders, with the open position lit and every closed trade settled to a win or loss.",
+  "amount-slider": "An amount slider for choosing a share of a balance with 25, 50, 75 and 100 percent presets, for trade, withdraw and transfer forms.",
+  "avatar-stack": "An overlapping avatar stack for teams, signers or shareholders that lifts and names one on hover and lists the overflow.",
+  "order-ticket": "A buy and sell order form for limit and market orders where price, amount and total stay in sync, for stock exchanges and broker apps.",
+  "approval-quorum": "A multi signer approval widget for treasury and payment releases, where risk, treasury and compliance sign off until the quorum is met.",
+  "leverage-ticket": "A margin order ticket for FX, CFD and futures trading with long or short and a leverage slider that updates position size, fees and the liquidation price.",
+  "market-shelf": "A row of market tiles with price, daily change and a 7 day sparkline, for broker and portfolio home screens.",
+  "ascii-turntable": "A 3D logo mark drawn in ASCII characters that turns with the cursor, for fintech, AI and developer tool landing pages.",
+  "news-card": "A market news card that cycles headlines with their source and time, for trading dashboards, broker apps and market portals.",
+  "market-watchlist": "A watchlist that reads as one chart: every watched asset as a line from the same open, a row per asset, and the whole market beside it in sectors and yields, where any row adds itself to the list.",
+};
+
 async function getJson(url) {
   const res = await fetch(url);
   if (!res.ok) return null;
@@ -48,7 +90,7 @@ async function index() {
   const reg = await getJson(`${BASE}/registry.json`);
   if (!reg) throw new Error(`Could not read ${BASE}/registry.json`);
   const seen = new Map();
-  for (const it of reg.items) if (!seen.has(it.name)) seen.set(it.name, it);
+  for (const it of reg.items) if (!seen.has(it.name) && !UNLISTED.has(it.name)) seen.set(it.name, it);
   return [...seen.values()];
 }
 
@@ -81,7 +123,7 @@ if (args.includes("--md")) {
   for (const k of keys) {
     lines.push(`## ${k}`, "");
     for (const p of groups.get(k).sort((a, b) => a.name.localeCompare(b.name))) {
-      const desc = (p.description || "").replace(/\s+/g, " ").trim();
+      const desc = (DESCRIBE[p.name] || p.description || "").replace(/\s+/g, " ").trim();
       lines.push(`- \`${p.name}\`${p.paid ? " (paid)" : ""}: ${desc}`);
     }
     lines.push("");
